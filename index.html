@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>樂響．狂想</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 典雅、溫暖的音樂會節目單，照中原大學管樂社海報
+IDEA: 一份翻閱的紙本節目冊，每個分頁是一頁
+PICTURE: 拱門相框中的指揮與獨奏者，四周是藍綠與紅褐的圓弧色塊與金線
+COLOUR and TYPE: 米色紙張、深藍綠、紅褐、金；Noto Serif TC + Cormorant Garamond 斜體
+LAYOUT: 頂部導覽（手機漢堡），單欄內容，最寬 1040px
+*/
+:root{color-scheme:light;--paper:#f1e7d3;--paper2:#e8dcc2;--teal:#1f4a52;--teal2:#4f7b80;--rust:#b4532f;--gold:#b98f45;--gold2:#d8b46a;--goldt:#8f6a28;--ink:#1d3a40;--muted:#4f6467}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 "Noto Serif TC",serif;overflow-x:clip;min-height:100vh}
+.en{font-family:"Cormorant Garamond",serif;font-style:italic}
+a{color:inherit}
+/* 背景圓弧 */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(120% 80% at 50% 10%,#f7efdd 0,var(--paper) 55%,var(--paper2) 100%)}
+.bg i{position:absolute;border-radius:50%}
+.bg .c1{width:70vmax;height:70vmax;right:-38vmax;top:-30vmax;background:radial-gradient(circle at 40% 60%,#6d9196,#2c5960 70%);opacity:.55}
+.bg .c2{width:60vmax;height:60vmax;left:-34vmax;bottom:-26vmax;background:radial-gradient(circle at 60% 40%,#d06a40,#9d4024 70%);opacity:.5}
+.bg .c3{width:55vmax;height:55vmax;right:-30vmax;bottom:-34vmax;background:radial-gradient(circle,#5f878b,#24505a 75%);opacity:.4}
+.bg .ring{width:90vmax;height:46vmax;left:-12vmax;top:4vmax;border:1px solid var(--gold);background:none;opacity:.35;transform:rotate(-6deg)}
+.bg .line{position:absolute;width:1px;top:0;bottom:0;background:linear-gradient(transparent,var(--gold),transparent);opacity:.4}
+/* 導覽 */
+header{position:sticky;top:0;z-index:20;background:rgba(241,231,211,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(185,143,69,.5)}
+.bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px)}
+.brand{font-weight:900;color:var(--teal);text-decoration:none;font-size:19px;letter-spacing:.08em;white-space:nowrap;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 12px;border-radius:999px;color:var(--muted);font-size:16px;white-space:nowrap;transition:color .2s,background .2s}
+nav a:hover{color:var(--teal)}
+nav a[aria-current=page]{color:var(--paper);background:var(--teal)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;background:transparent;cursor:pointer;place-items:center;padding:0}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:var(--teal);position:relative;transition:.25s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.open .burger span{background:transparent}.open .burger span::before{top:0;transform:rotate(45deg)}.open .burger span::after{top:0;transform:rotate(-45deg)}
+@media(max-width:900px){
+ .burger{display:grid}
+ nav{position:fixed;inset:65px 0 auto 0;flex-direction:column;background:var(--paper);padding:12px 24px 24px;border-bottom:1px solid var(--gold);box-shadow:0 20px 40px rgba(31,74,82,.15);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s}
+ .open nav{transform:none;opacity:1;visibility:visible}
+ nav a{font-size:18px;padding:12px 16px;border-bottom:1px solid rgba(185,143,69,.25);border-radius:8px}
+}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+/* 頁面 */
+main{max-width:1040px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px) 40px}
+section.page{display:none;animation:rise .6s ease both}
+section.page.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section.page{animation:none}}
+.ttl{text-align:center;margin:0 0 8px;font-size:clamp(30px,5vw,44px);font-weight:900;color:var(--teal);letter-spacing:.18em;line-height:1.2}
+.sub{text-align:center;color:var(--goldt);font-size:22px;margin:0}
+.orn{display:flex;align-items:center;gap:10px;margin:14px auto 34px;max-width:420px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.star{width:18px;height:18px;flex:none;fill:var(--gold)}
+/* 首頁 */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{margin:0;font-size:clamp(40px,6.4vw,76px);font-weight:900;color:var(--teal);line-height:1.05;letter-spacing:.04em;white-space:nowrap}
+.hero h1 small{color:var(--gold);font-weight:600}
+.when{margin:26px 0 0;padding:0;list-style:none}
+.when li{display:flex;gap:16px;align-items:baseline;font-size:clamp(20px,2.6vw,26px);font-weight:600;color:var(--teal)}
+.when .en{font-size:1.2em;font-weight:700;min-width:5.2ch}
+.venue{margin-top:18px;padding-top:16px;border-top:1px solid var(--gold);font-size:clamp(19px,2.4vw,24px);letter-spacing:.3em;color:var(--teal)}
+.arches{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.arch{margin:0;text-align:center}
+.arch .fr{padding:6px;border:1.5px solid var(--gold);border-radius:999px 999px 10px 10px;background:linear-gradient(var(--paper),var(--paper2))}
+.arch img{display:block;width:100%;aspect-ratio:400/589;object-fit:cover;border-radius:999px 999px 6px 6px}
+.tag{display:inline-block;margin-top:-14px;position:relative;padding:4px 18px;background:#f3e6c8;border:1px solid var(--gold);border-radius:6px;font-size:14px;color:var(--muted);line-height:1.4}
+.tag b{display:block;font-size:19px;color:var(--teal);letter-spacing:.2em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid var(--teal);color:var(--teal)}
+.btn.fill{background:var(--teal);color:var(--paper)}
+.btn:hover{background:var(--rust);border-color:var(--rust);color:var(--paper)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero h1{text-align:center}.when li{justify-content:center}.venue{text-align:center}.cta{justify-content:center}}
+/* 曲目 */
+.prog{list-style:none;margin:0 auto;padding:0;max-width:680px}
+.prog li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid rgba(185,143,69,.35)}
+.prog li:last-child{border:0}
+.prog li.hd{display:flex;align-items:baseline;justify-content:center;gap:12px;padding:22px 0 12px;border-bottom:1px solid var(--gold)}.prog li.hd b{font-size:20px;color:var(--rust);letter-spacing:.3em}.prog li.hd span{font-size:19px;color:var(--goldt)}
+.prog .star{margin-top:9px}
+.prog .t{font-size:clamp(22px,3.4vw,28px);font-weight:700;color:var(--teal);line-height:1.25}
+.prog .t.zh{font-family:"Noto Serif TC",serif;font-style:normal;font-weight:700;letter-spacing:.08em;font-size:clamp(21px,3.2vw,26px)}
+.prog .c.zh{font-family:"Noto Serif TC",serif;font-style:normal;font-size:17px;letter-spacing:.06em}
+.prog .s.en{font-size:19px;line-height:1.3}
+.prog .f{display:inline-block;margin-left:8px;font-size:.66em;color:var(--rust)}
+.prog .c{color:var(--goldt);font-size:19px;line-height:1.4}
+.prog .s{font-size:15px;color:var(--muted)}
+/* 卡片 */
+.card{background:rgba(250,244,231,.78);border:1px solid rgba(185,143,69,.55);border-radius:14px;padding:clamp(20px,4vw,36px);margin-bottom:24px;box-shadow:0 10px 30px rgba(31,74,82,.07)}
+.card h3{margin:0;font-size:clamp(24px,3.6vw,32px);color:var(--teal);line-height:1.2}
+.card .c{color:var(--goldt);font-size:20px;margin:4px 0 0}
+.card .rule{height:1px;width:140px;margin:14px 0 16px;background:linear-gradient(90deg,var(--rust),transparent)}
+.card p{margin:0 0 12px;text-align:left;overflow-wrap:anywhere}
+.card p:last-child{margin-bottom:0}
+.meta{font-size:14px;color:var(--muted)}
+/* 人物 */
+.person{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.person .arch{max-width:200px}
+.person h3 span{font-size:16px;color:var(--rust);margin-left:10px;letter-spacing:.1em}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gal figure.pic{margin:0}.gal img{aspect-ratio:3/2;object-fit:cover}@media(max-width:640px){.gal{grid-template-columns:1fr}}
+figure.pic{margin:0 0 16px}figure.pic img{display:block;width:100%;height:auto;border:1.5px solid var(--gold);padding:5px;background:var(--paper);border-radius:10px;box-sizing:border-box}figure.pic figcaption{margin-top:6px;text-align:center;font-size:13px;color:var(--muted);letter-spacing:.15em}
+ul.facts{margin:0;padding-left:1.2em}
+ul.facts li{margin-bottom:6px}
+@media(max-width:600px){.person{grid-template-columns:1fr}.person .arch{margin:0 auto;width:62%}}
+/* 名單 */
+.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.roster .card{margin:0}
+.roster h4{margin:0 0 8px;color:var(--teal);font-size:20px}
+.roster h4 .en{color:var(--gold);font-size:18px;margin-left:8px}
+.names{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px}
+.nm{white-space:nowrap}.nm small{font-size:14px;color:var(--muted);margin-left:4px}.nm .g::after{content:"*";color:var(--rust);margin-left:2px}
+.roster{align-items:start}
+.empty{text-align:center;color:var(--muted);padding:28px}
+.empty b{display:block;color:var(--teal);font-size:20px;margin-bottom:6px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.org{text-align:center;padding:6px 0 18px;margin-bottom:18px;border-bottom:1px solid rgba(185,143,69,.45)}.org div+div{margin-top:14px}.org span{display:block;font-size:14px;color:var(--rust);letter-spacing:.3em}.org b{display:block;font-size:22px;color:var(--teal);letter-spacing:.12em;font-weight:600}
+.crew{list-style:none;margin:0;padding:0}.crew li{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid rgba(185,143,69,.35)}.crew li:last-child{border-bottom:0}.crew span{color:var(--rust);letter-spacing:.2em;flex:none}.crew b{color:var(--teal);font-size:19px;letter-spacing:.1em;text-align:right;font-weight:600}
+.don h4{margin:0 0 10px;font-size:22px;color:var(--teal)}.don h4 i{color:var(--rust);font-family:'Cormorant Garamond',serif;margin-right:8px}.don .pc b{color:var(--rust);margin-right:6px}.don h5{margin:14px 0 6px;color:var(--rust);font-size:15px;letter-spacing:.15em;border-top:1px solid rgba(185,143,69,.4);padding-top:14px}.don ol{margin:0;padding-left:1.4em}.don li{margin-bottom:6px;overflow-wrap:anywhere}.acct{margin-top:10px;padding:12px 14px;background:rgba(243,230,200,.6);border:1px solid rgba(185,143,69,.4);border-radius:10px}.acct div{display:flex;gap:10px;margin-bottom:4px}.acct span{color:var(--rust);flex:none;min-width:5.5em}
+.sp{text-align:center;padding:14px 8px;border:1px solid rgba(185,143,69,.45);border-radius:999px 999px 10px 10px;background:rgba(243,230,200,.5)}
+.sp span{display:block;font-size:14px;color:var(--rust);letter-spacing:.2em}
+.sp b{display:block;font-size:22px;color:var(--teal);letter-spacing:.15em}
+footer{text-align:center;padding:30px 16px 46px;color:var(--muted);font-size:14px}
+footer img{width:120px;border-radius:50%;display:block;margin:0 auto 6px;mix-blend-mode:multiply}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="ring"></i><span class="line" style="left:7%"></span><span class="line" style="left:9%"></span><span class="line" style="right:10%"></span></div>
+<svg width="0" height="0" style="position:absolute"><symbol id="st" viewBox="0 0 20 20"><path d="M10 0C10.6 6.3 13.7 9.4 20 10C13.7 10.6 10.6 13.7 10 20C9.4 13.7 6.3 10.6 0 10C6.3 9.4 9.4 6.3 10 0Z"/></symbol></svg>
+
+<header id="hd">
+ <div class="bar">
+  <a class="brand" href="#home">樂響．狂想</a>
+  <button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span></span></button>
+  <nav id="nav"></nav>
+ </div>
+</header>
+
+<main>
+ <section class="page" id="p-home">
+  <div class="hero">
+   <div>
+    <h1><small>《</small>樂響<small>．</small>狂想<small>》</small></h1>
+    <ul class="when">
+     <li><span class="en">115/12/6</span><span class="en">Sunday</span></li>
+     <li><span class="en">18:30</span>開放入場</li>
+     <li><span class="en">19:00</span>正式演出</li>
+    </ul>
+    <div class="venue">中原大學培英廳</div>
+    <div class="cta"><a class="btn fill" href="#program">演出曲目</a><a class="btn" href="#notes">曲目介紹</a></div>
+   </div>
+   <div class="arches">
+    <figure class="arch"><div class="fr"><img src="conductor.jpg" alt="指揮陳逸倫"></div><figcaption class="tag">指揮<b>陳逸倫</b></figcaption></figure>
+    <figure class="arch" style="margin-top:44px"><div class="fr"><img src="soloist.jpg" alt="薩克斯風陳麒鈞"></div><figcaption class="tag">薩克斯風<b>陳麒鈞</b></figcaption></figure>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="p-program">
+  <h2 class="ttl">演出曲目</h2><p class="sub en">Programme</p>
+  <div class="orn"><svg class="star"><use href="#st"/></svg></div>
+  <ol class="prog" id="prog"></ol>
+ </section>
+
+ <section class="page" id="p-performers">
+  <h2 class="ttl">演出人員</h2><p class="sub en">Performers</p>
+  <div class="orn"><svg class="star"><use href="#st"/></svg></div>
+  <div id="roster"></div>
+ </section>
+
+ <section class="page" id="p-conductor">
+  <h2 class="ttl">指揮介紹</h2><p class="sub en">Conductor</p>
+  <div class="orn"><svg class="star"><use href="#st"/></svg></div>
+  <article class="card person">
+   <figure class="arch"><div class="fr"><img src="conductor.jpg" alt="陳逸倫"></div></figure>
+   <div>
+    <h3>陳逸倫<span>指揮</span></h3>
+    <p class="c en">Yi-Lun Chen</p>
+    <div class="rule"></div>
+    <p>法國國立馬爾梅松音樂院（Conservatoire National de Region de Rueil–MALMAISON）薩克斯風高級演奏班第一獎畢業，並獲得評委一致通過及予讚揚之殊榮（Médaille d'Or à l'Unanimité et Félicitations），為國內首位獲此獎項的薩克斯風演奏家。先後師事 Andre BEUN、Daniel GREMELLE、Jean-Yves CHEVALIER 等多位教授。</p>
+    <p>東吳大學音樂系研究所在職專班演奏教學組畢業，主修管弦樂指揮，師事張己任教授。</p>
+    <p>多次參與國家交響樂團、台北市立交響樂團、長榮交響樂團、大都會愛樂管弦樂團協演工作。</p>
+    <p>曾以獨奏家身份與台灣國樂團、台北打擊樂團、歐亞管弦樂團、中華民國陸軍樂隊、幻響交響管樂團、桃園交響管樂團、藝萃交響管樂團、龍潭愛樂管弦樂團合作演出協奏曲。</p>
+    <p>現任中原大學數位音樂學程、桃園市武陵高中音樂班、內壢國中音樂班、新北市新店高中音樂班、新竹縣自強國中藝才班薩克斯風術科教師。</p>
+    <p>中原大學管樂團、桃園市慈文國中管樂團、同德國小管樂團、大成國小音樂班管樂團指揮。</p>
+    <p>桃園市南崁高中音樂班管弦樂團、中興國中音樂班管弦樂團指揮。</p>
+    <p>聲動室內樂團團長、風動室內樂團薩克斯風首席。</p>
+   </div>
+  </article>
+ </section>
+ <section class="page" id="p-soloist">
+  <h2 class="ttl">獨奏家介紹</h2><p class="sub en">Soloist</p>
+  <div class="orn"><svg class="star"><use href="#st"/></svg></div>
+  <article class="card person">
+   <figure class="arch"><div class="fr"><img src="soloist.jpg" alt="陳麒鈞"></div></figure>
+   <div>
+    <h3>陳麒鈞<span>薩克斯風</span></h3>
+    <p class="c en">Alto Saxophone</p>
+    <div class="rule"></div>
+    <p>1998 年生，青年指揮家、薩克斯風演奏家與策展人。畢業於荷蘭阿姆斯特丹音樂學院（Conservatorium van Amsterdam），取得古典薩克斯風演奏學士、碩士（皆獲 Cum Laude 最高榮譽）及管弦樂指揮學士，早期曾就讀於國立臺北藝術大學。指揮師承 Ed Spanjaard、Antony Hermus 等名家；薩克斯風受教於 Arno Bornkamp、蔡佳修等教授。</p>
+    <p>曾任阿姆斯特丹音樂學院薩克斯風重奏團指揮，現為藝本道薩克斯風重奏團團長暨音樂總監，並擔任「藝本道荷蘭國際音樂節」藝術總監。演出足跡遍及歐亞多國，曾登台 2025 年哈爾濱世界薩克斯風大會，並致力於大型重奏改編，曾主導《托斯卡》、《塔拉哈契協奏曲》重奏版世界首演，以及《天方夜譚》等作之台灣首演。</p>
+    <p>本場擔任 André Waignein《中音薩克斯風狂想曲》（Rhapsody for Alto Saxophone）獨奏。</p>
+   </div>
+  </article>
+   <div class="gal"><figure class="pic"><img src="solo2.jpg" alt="陳麒鈞演出照"></figure><figure class="pic"><img src="solo3.jpg" alt="陳麒鈞演出照"></figure></div>
+ </section>
+
+ <section class="page" id="p-band">
+  <h2 class="ttl">樂團介紹</h2><p class="sub en">CYCU Wind Ensemble</p>
+  <div class="orn"><svg class="star"><use href="#st"/></svg></div>
+  <article class="card">
+   <h3>中原大學管樂社</h3>
+   <p class="c en">CYCU Wind Band · CYWB</p>
+   <div class="rule"></div>
+   <figure class="pic"><img src="stage.jpg" alt="中原大學管樂社演出"><figcaption>歷年演出現場</figcaption></figure>
+   <p>如今的中原大學管樂社前身為中原大學管弦樂社，自 74 學年度從愛樂社獨立而成，為創社元年，在中原大學是個歷史悠久且成績輝煌的社團。歷年來致力於提升社區音樂水準，積極承辦各項音樂活動，包括第一至三屆假期青年管弦樂團校際聯合營隊與巡迴演出、921 震災音樂會，以及 1998 年寒暑假舉辦之第一、二屆桃園青少年管樂育樂營。歷年參加台灣區音樂比賽屢獲優等佳績，2009 年更獲得北區特優第三名之殊榮。</p>
+   <p>目前的中原管樂社主要以室內管樂團型態為主，並多次與中壢地區的商家合作，舉辦室外音樂會。有鑑於社會音樂風氣日漸普及，也在校內多次不定期舉辦音樂活動及定期音樂演出，以提供校內師生對管樂有興趣者一個優良的學習環境。</p>
+   <figure class="pic"><img src="hall.jpg" alt="中原大學管樂社與觀眾大合照"><figcaption>演出後與觀眾合影</figcaption></figure>
+   <p>現由陳逸倫老師擔任指揮，團員來自各個科系，每週一晚間於活動中心 411 練習室團練。每學期舉辦期末成果發表會，上一場為 115 年 5 月的《樂世廖邐》。</p>
+  </article>
+  <article class="card">
+   <h3>近年榮譽</h3>
+   <div class="rule"></div>
+   <ul class="facts">
+    <li>114 學年度全國學生音樂比賽 管樂合奏 大專團體 B 組 <b>特優第二名</b>（指導：陳逸倫老師）：連續兩年第二名、連續四年特優</li>
+    <li>114 學年度全國學生音樂比賽 銅管五重奏 B 組 <b>優等</b>（指導：李長昆老師）</li>
+    <li>114 學年度全國學生音樂比賽 木管五重奏 B 組 <b>優等</b>（指導：鄭慧豐老師）</li>
+   </ul>
+  </article>
+  <article class="card">
+   <h3>關注我們</h3>
+   <div class="rule"></div>
+   <div class="cta" style="margin-top:0">
+    <a class="btn fill" href="https://www.instagram.com/cycu__wb/">Instagram @cycu__wb</a>
+    <a class="btn" href="https://www.facebook.com/groups/117688278292083/">Facebook 社團</a>
+    <a class="btn" href="https://www.youtube.com/channel/UCUCeujr1BBeG9LHN9dTmrTA">YouTube</a>
+   </div>
+   <p class="meta" style="margin-top:14px">社辦：活動中心 420（週一至週五 19:00–22:00）</p>
+  </article>
+ </section>
+
+ <section class="page" id="p-notes">
+  <h2 class="ttl">曲目介紹</h2><p class="sub en">Programme Notes</p>
+  <div class="orn"><svg class="star"><use href="#st"/></svg></div>
+  <div id="notelist"></div>
+ </section>
+
+ <section class="page" id="p-donate">
+  <h2 class="ttl">捐款支持</h2><p class="sub en">Donate / Support</p>
+  <div class="orn"><svg class="star"><use href="#st"/></svg></div>
+  <div id="donate"></div>
+ </section>
+ <section class="page" id="p-staff">
+  <h2 class="ttl">行政團隊</h2><p class="sub en">Administration</p>
+  <div class="orn"><svg class="star"><use href="#st"/></svg></div>
+  <div id="staff"></div>
+ </section>
+</main>
+
+<footer><img src="logo.jpg" alt="中原大學管樂社社徽">中原大學管樂社　·　115/12/6　中原大學培英廳</footer>
+
+<script>
+{
+const PAGES=[["home","首頁"],["program","演出曲目"],["performers","演出人員"],["conductor","指揮介紹"],["soloist","獨奏家介紹"],["band","樂團介紹"],["notes","曲目介紹"],["staff","行政團隊"],["donate","捐款支持"]];
+
+// 曲目：t=曲名, f=編制, c=作曲, zh=中文曲名
+const PROG=[
+ {h:"上半場",e:"First Half"},
+ {t:"The Seventh Night of July",f:"Brass Quintet",c:"Itaru Sakai"},
+ {t:"Cotswolds Pictures",f:"Brass Quintet",c:"Hayato Hirose"},
+ {t:"Volcanic Ash",f:"Saxophone Quartet",c:"Chris Hass"},
+ {t:"Celebrate",c:"Daisuke Shimizu"},
+ {t:"Blue Horizons",c:"Franco Cesarini"},
+ {h:"下半場",e:"Second Half"},
+ {t:"Rhapsody for Alto Saxophone",c:"André Waignein",s:"薩克斯風獨奏／陳麒鈞"},
+ {t:"The Last Spring",c:"Edvard Grieg / arr. James Curnow"},
+ {t:"將巡",zh:1,c:"周宣宏",s:"Procession of the Sacred Palanquin"},
+ {t:"Concerto D'Amore",c:"Jacob de Haan"}
+];
+
+// 演出人員：{sec:"中文聲部", en:"English", names:["姓名",...]}
+const ROSTER=[
+ {sec:"長笛",en:"Flute",names:["陳彥勳","黃祥彧","李嫻雅","林琬芝","陳柏宇","廖苡廷","張燁襄","平野五葉","廖奕捷","劉倢如","張簡靖軒"]},
+ {sec:"雙簧管",en:"Oboe",names:["蔡佳瑋*"]},
+ {sec:"低音管",en:"Bassoon",names:["曹魁","陳鼎元*"]},
+ {sec:"豎笛",en:"Clarinet",names:["林謙和","鍾秉諺","林思薫","梁書馨","陳致綺","吳盈臻","魏莘宸","何孟奇","黃子宸","陳彥喆"]},
+ {sec:"薩克斯風",en:"Saxophone",names:["鄭羽捷","廖冠婷","吳若凡","趙詮","劉韋杰","范紫薇","簡佾華","葉柏亨","廖鈺瑄","張家豪"]},
+ {sec:"法國號",en:"Horn",names:["林映均","周煜恆","林宏頤","黃暄淇","黃修毅","田涵甄","翁維祥*","朱昉*"]},
+ {sec:"小號",en:"Trumpet",names:["戴榆","曾子宸","林承羲","賴慶鴻*","張震凡*","姜慕承*"]},
+ {sec:"長號",en:"Trombone",names:["施信成","董伊庭","張浚誠*","張正倫*"]},
+ {sec:"上低音號",en:"Euphonium",names:["吳妮霓","謝芳萍","陳瑋杉","陳奕愷","陳昕平","梁文恩*"]},
+ {sec:"低音號",en:"Tuba",names:["歐緯彤","吳翊暐","李孟謙*"]},
+ {sec:"低音大提琴",en:"Double Bass",names:["李駿騰","邱彥筑","顏承運"]},
+ {sec:"打擊",en:"Percussion",names:["王悅綾","陳冠瑋","蘇品瑜","蔡程弘","鄭歷閎","陳宣伊"]}
+];
+// * 為協演人員
+// 行政團隊：{sec:"職稱", names:["姓名",...]}
+const STAFF=[["社長","黃紀嘉"],["副社長","歐緯彤"],["團長","王悅綾"],["副團長","陳昕平"],["總務","林映均"],["譜務","曾子宸"],["公關","戴榆"],["文宣","董伊庭"],["器材","葉柏亨"],["器材","施信成"]];
+
+const NOTES=[
+ {t:"The Seventh Night of July",zh:"七夕",c:"Itaru Sakai 酒井格",f:"銅管五重奏",p:[
+  "在日本，七月七日是七夕節，各地都有盛大的慶祝活動。這個節日源自牛郎與織女的傳說：兩人被銀河分隔兩岸，一年只能在這一夜相會。",
+  "日本作曲家酒井格以這段浪漫故事為題材寫成此曲，原為管樂團作品，後由作曲家親自改編為銅管五重奏版本（Op. 7bis）。明亮輕快的旋律與溫柔的抒情段落交替，描繪星空下的期盼與重逢。"]},
+ {t:"Cotswolds Pictures",c:"Hayato Hirose 廣瀨勇人",f:"銅管五重奏",p:[
+  "作曲家廣瀨勇人以這首銅管五重奏，記下他對英格蘭科茲窩（Cotswolds）地區的印象。這片丘陵以蜂蜜色石屋、緩坡牧場與寧靜小鎮聞名。",
+  "作曲家提醒演奏者，快板段落要輕巧，慢板時擔任對位旋律的聲部則要盡可能如歌。全曲約四分四十秒，像一組鄉間風景速寫。"]},
+ {t:"Volcanic Ash",c:"Chris Hass",f:"薩克斯風四重奏",p:[
+  "本曲為 2017 年 Donald Sinta Quartet 作曲比賽而寫，作曲家接受建議，要寫出一首比他的第一首四重奏《Polar Vortex》「更難、更快、更大聲」的作品。",
+  "樂曲將中東音樂的和聲語彙，與重金屬音樂的曲式、節奏和強度結合在一起，拍號不斷變換，四支薩克斯風之間的對話熱烈而緊湊，彷彿火山噴發後漫天的灰燼。"]},
+ {t:"Celebrate",zh:"慶典",c:"Daisuke Shimizu 清水大輔",f:"管樂合奏",p:[
+  "日本作曲家清水大輔的作品，2002 年 9 月在上野之森銅管樂團低音號手杉山淳策劃的「自由演奏會」中首演。",
+  "如同曲名，作曲家以「祝典」為意象寫成此曲，採快—慢—快的三段式結構：前後兩段節奏明快、旋律華麗，中段轉為抒情；樂團各聲部都有表現的機會。作曲家自己也認為這首曲子很適合作為音樂會的開場。"]},
+ {t:"Blue Horizons",zh:"藍色地平線",c:"Franco Cesarini",f:"管樂合奏",p:[
+  "瑞士作曲家 Franco Cesarini 的《Blue Horizons》（Op. 23b）副標題為「給管樂團的三首交響素描」，以海洋與其中的生物為題材。",
+  "第一樂章〈Luminescent Creatures〉描寫深度超過一千公尺、沒有陽光、海水如墨的深海世界；第二樂章〈Leviathan against Kraken〉想像兩頭傳說中的海怪在深海搏鬥；第三樂章〈The Blue Whale〉則獻給地球上體型最大的生物，以寬廣的旋律描繪牠悠游大洋的姿態。"]},
+ {t:"Rhapsody for Alto Saxophone",zh:"中音薩克斯風狂想曲",c:"André Waignein",f:"薩克斯風獨奏／陳麒鈞",p:[
+  "比利時作曲家 André Waignein 為 2010 年在比利時迪南（Dinant）舉行的第五屆國際阿道夫．薩克斯大賽創作此曲，作為決賽指定曲；Dinant 正是薩克斯風發明者阿道夫．薩克斯的故鄉。",
+  "這首狂想曲沒有特定的故事情節，而是一段自然展開的音樂旅程，同時展現薩克斯風的高超技巧、音樂性與豐富音色，並以一段壯麗、令人屏息的尾奏作結。全曲分為三個樂章：I. Moderato、II. Calmato、III. Allegro Presto。管樂團伴奏版於 2012 年出版。"]},
+ {t:"The Last Spring",zh:"最後的春天",c:"Edvard Grieg 葛利格／arr. James Curnow",f:"管樂合奏",p:[
+  "挪威作曲家葛利格約於 1880 年，將自己的兩首歌曲改編為弦樂團作品《Two Elegiac Melodies》（Op. 34），分別為〈The Wounded Heart〉與〈The Last Spring〉。",
+  "〈The Last Spring〉描寫一個人或許是最後一次看見春天到來時的心情，旋律深沉而動人。葛利格的歌曲原以挪威詩人 Aasmund Olavsson Vinje 的詩譜成。本場演出的管樂團版本由美國作曲家 James Curnow 改編，保留了原作的美感與莊嚴，帶出葛利格故鄉北國的寧靜氛圍。"]},
+ {t:"將巡",zh:"Procession of the Sacred Palanquin",c:"周宣宏",f:"管樂合奏",p:[
+  "臺灣作曲家周宣宏的管樂團作品，由南風音樂藝術出版，並獲選為 115 學年度全國學生音樂比賽大專組管樂合奏指定曲。",
+  "英文曲名直譯為「神轎出巡」。樂曲取材自臺灣廟會中神將護駕、神轎遶境的民俗場景，在管樂團的聲響中帶出鑼鼓、陣頭與信仰儀式的氣氛，是本場節目中唯一的臺灣作品。"]},
+ {t:"Concerto D'Amore",zh:"愛的協奏曲",c:"Jacob de Haan",f:"管樂合奏",p:[
+  "荷蘭作曲家 Jacob de Haan 於 1995 年寫成此曲，在一首作品中結合巴洛克、流行與爵士三種風格。",
+  "樂曲以一段宛如巴洛克序曲的莊嚴導奏開場，接著進入充滿活力的流行風格快板，再轉入寬廣的慢板；慢板主題隨後在搖擺樂段落中變形出現，最後以改變了面貌的慢板主題，為這首色彩繽紛的作品帶來輝煌的結尾。"]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const star='<svg class="star"><use href="#st"/></svg>';
+
+$("#nav").innerHTML=PAGES.map(([id,n])=>`<a href="#${id}" data-id="${id}">${n}</a>`).join("");
+
+$("#prog").innerHTML=PROG.map(p=>p.h?`<li class="hd"><b>${esc(p.h)}</b><span class="en">${esc(p.e)}</span></li>`:`<li>${star}<div>
+ <div class="t ${p.zh?"zh":"en"}">${esc(p.t)}${p.f?`<span class="f en">— ${esc(p.f)}</span>`:""}</div>
+ ${p.c?`<div class="c ${/[\u4e00-\u9fff]/.test(p.c)?"zh":"en"}">${esc(p.c)}</div>`:""}${p.s?`<div class="s ${/[\u4e00-\u9fff]/.test(p.s)?"":"en"}">${esc(p.s)}</div>`:""}</div></li>`).join("");
+
+$("#notelist").innerHTML=NOTES.map(n=>`<article class="card">
+ <h3 class="${/[\u4e00-\u9fff]/.test(n.t)?"":"en"}">${esc(n.t)}</h3>${n.zh?`<div class="meta">${esc(n.zh)}</div>`:""}
+ <p class="c en">${esc(n.c)}</p><div class="meta">${esc(n.f)}</div><div class="rule"></div>
+ ${n.p.map(x=>`<p>${esc(x)}</p>`).join("")}</article>`).join("");
+
+const list=(arr,id,msg)=>{$(id).innerHTML=arr.length?`<div class="roster">${arr.map(r=>`<div class="card"><h4>${esc(r.sec)}${r.en?`<span class="en">${esc(r.en)}</span>`:""}</h4><div class="names">${r.names.map(n=>`<span>${esc(n)}</span>`).join("")}</div></div>`).join("")}</div>`:`<div class="card empty"><b>${msg}</b>敬請期待</div>`};
+const nm=n=>{const[a,inst]=n.split("|");const g=a.endsWith("*");return `<span class="nm"><span class="${g?"g":""}">${esc(g?a.slice(0,-1):a)}</span>${inst?`<small class="en">${esc(inst)}</small>`:""}</span>`};
+$("#roster").innerHTML=`<p class="meta" style="text-align:center;margin:-14px 0 22px">標 <span style="color:var(--rust)">*</span> 者為協演人員</p><div class="roster">${ROSTER.map(r=>`<div class="card"><h4>${esc(r.sec)}<span class="en">${esc(r.en)}</span></h4><div class="names">${r.names.map(nm).join("")}</div></div>`).join("")}</div>`;
+$("#donate").innerHTML=`<div class="card don">
+<p>若您願意支持中原大學管樂社的持續發展，歡迎透過以下兩種方式捐款，共同協助社團茁壯成長：</p>
+<h4><i>1</i>透過學校捐款至管樂社</h4>
+<p class="pc"><b>優點</b>有中原大學開立之收據，捐款者可申報節稅。</p>
+<p class="pc"><b>缺點</b>捐款金額百分之十將作為學校保管金。</p>
+<h5>捐款方式</h5>
+<ol><li>至線上捐款連結登錄：<a href="https://itouch.cycu.edu.tw/active_project/cycu1500h_01/donate/">https://itouch.cycu.edu.tw/active_project/cycu1500h_01/donate/</a></li><li>指定捐款用途請輸入「社團發展基金」。</li><li>備註欄請填寫「指定給管樂社社團使用」。</li><li>填寫完成、匯款後，歡迎私訊在校幹部確認匯款資訊。</li></ol>
+<h4 style="margin-top:26px"><i>2</i>直接捐款給管樂社</h4>
+<p class="pc"><b>優點</b>不限捐款方式，現金、匯款皆可，不須支付百分之十保管金。</p>
+<p class="pc"><b>缺點</b>社團開立之收據無法作為申報節稅使用。</p>
+<h5>捐款方式</h5>
+<ol><li>現金可直接交予櫃台工作人員。</li><li>匯款：<div class="acct"><div><span>匯款銀行代號</span>700</div><div><span>帳　　　戶</span>02811230290812</div><div><span>匯款備註</span>姓名＋管樂社捐款</div></div></li></ol>
+</div>`;
+$("#staff").innerHTML=`<div class="card staff"><div class="org"><div><span>主辦單位</span><b>中原大學管樂社</b></div><div><span>指導單位</span><b>中原大學課指組</b></div></div><p class="meta" style="text-align:center;margin-bottom:18px">115 學年度幹部</p><div class="sgrid">${STAFF.map(([r,n])=>`<div class="sp"><span>${esc(r)}</span><b>${esc(n)}</b></div>`).join("")}</div></div>
+<div class="card"><h3>幕後工作人員</h3><p class="c en">Crew</p><div class="rule"></div><ul class="crew"><li><span>主持</span><b>李庭瑄</b></li><li><span>錄影／音</span><b>劉維林</b></li><li><span>攝影師</span><b>黃佑慈</b></li><li><span>前台</span><b>徐思瑀、黃于倢</b></li><li><span>搬運人員</span><b>盧天毅、蔡皓哲</b></li></ul></div>
+`;
+
+const hd=$("#hd"),bg=$("#burger");
+const setMenu=o=>{hd.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"關閉選單":"開啟選單")};
+bg.addEventListener("click",()=>setMenu(!hd.classList.contains("open")));
+
+const route=()=>{
+ const id=PAGES.some(p=>p[0]===location.hash.slice(1))?location.hash.slice(1):"home";
+ document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));
+ document.querySelectorAll("nav a").forEach(a=>a.dataset.id===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ document.title=(id==="home"?"":PAGES.find(p=>p[0]===id)[1]+"｜")+"樂響．狂想";
+ setMenu(false);window.scrollTo(0,0);
+};
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
