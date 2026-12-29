@@ -133,6 +133,59 @@ ul.facts li{margin-bottom:6px}
 .names{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px}
 .nm{white-space:nowrap}.nm small{font-size:14px;color:var(--muted);margin-left:4px}.nm .g::after{content:"*";color:var(--rust);margin-left:2px}
 .roster{align-items:start}
+/* 演奏家介紹：四人切換選單 */
+.musician-tabs{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin:24px 0;
+}
+
+.musician-tab{
+  padding:12px 6px;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  background:transparent;
+  color:var(--teal);
+  font-family:inherit;
+  font-size:16px;
+  cursor:pointer;
+  transition:all .25s ease;
+}
+
+.musician-tab.active{
+  background:var(--teal);
+  color:var(--paper);
+  border-color:var(--teal);
+}
+
+.musician-tab:hover{
+  background:var(--rust);
+  color:var(--paper);
+  border-color:var(--rust);
+}
+
+/* 個人介紹內容 */
+.musician-content{
+  margin-top:20px;
+}
+
+.musician-content .card{
+  margin:0;
+}
+
+.musician-content h3{
+  color:var(--teal);
+  font-size:26px;
+  margin:0 0 10px;
+}
+
+/* 手機版排列 */
+@media(max-width:700px){
+  .musician-tabs{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
 .empty{text-align:center;color:var(--muted);padding:28px}
 .empty b{display:block;color:var(--teal);font-size:20px;margin-bottom:6px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
@@ -188,8 +241,8 @@ footer img{width:120px;border-radius:50%;display:block;margin:0 auto 6px;mix-ble
  <section class="page" id="p-performers">
   <h2 class="ttl">演奏家介紹</h2><p class="sub en">Ｍusicians</p>
   <div class="orn"><svg class="star"><use href="#st"/></svg></div>
-  <div id="roster"></div>
- </section>
+<div id="musician-tabs" class="musician-tabs"></div>
+<div id="musician-content" class="musician-content"></div> </section>
 
  <section class="page" id="p-conductor">
   <h2 class="ttl">指揮介紹</h2><p class="sub en">Conductor</p>
@@ -308,19 +361,35 @@ const PROG=[
 ];
 
 // 演出人員：{sec:"中文聲部", en:"English", names:["姓名",...]}
-const ROSTER=[
- {sec:"長笛",en:"Flute",names:["陳彥勳","黃祥彧","李嫻雅","林琬芝","陳柏宇","廖苡廷","張燁襄","平野五葉","廖奕捷","劉倢如","張簡靖軒"]},
- {sec:"雙簧管",en:"Oboe",names:["蔡佳瑋*"]},
- {sec:"低音管",en:"Bassoon",names:["曹魁","陳鼎元*"]},
- {sec:"豎笛",en:"Clarinet",names:["林謙和","鍾秉諺","林思薫","梁書馨","陳致綺","吳盈臻","魏莘宸","何孟奇","黃子宸","陳彥喆"]},
- {sec:"薩克斯風",en:"Saxophone",names:["鄭羽捷","廖冠婷","吳若凡","趙詮","劉韋杰","范紫薇","簡佾華","葉柏亨","廖鈺瑄","張家豪"]},
- {sec:"法國號",en:"Horn",names:["林映均","周煜恆","林宏頤","黃暄淇","黃修毅","田涵甄","翁維祥*","朱昉*"]},
- {sec:"小號",en:"Trumpet",names:["戴榆","曾子宸","林承羲","賴慶鴻*","張震凡*","姜慕承*"]},
- {sec:"長號",en:"Trombone",names:["施信成","董伊庭","張浚誠*","張正倫*"]},
- {sec:"上低音號",en:"Euphonium",names:["吳妮霓","謝芳萍","陳瑋杉","陳奕愷","陳昕平","梁文恩*"]},
- {sec:"低音號",en:"Tuba",names:["歐緯彤","吳翊暐","李孟謙*"]},
- {sec:"低音大提琴",en:"Double Bass",names:["李駿騰","邱彥筑","顏承運"]},
- {sec:"打擊",en:"Percussion",names:["王悅綾","陳冠瑋","蘇品瑜","蔡程弘","鄭歷閎","陳宣伊"]}
+const MUSICIANS=[
+  {
+    name:"蔡若妍",
+    instrument:"小提琴",
+    en:"Violin",
+    intro:"這裡是蔡若妍的個人介紹，之後再補充。",
+    experience:"演出經歷暫定，之後再補充。"
+  },
+  {
+    name:"段品岑",
+    instrument:"小提琴",
+    en:"Violin",
+    intro:"這裡是段品岑的個人介紹，之後再補充。",
+    experience:"演出經歷暫定，之後再補充。"
+  },
+  {
+    name:"張雨涵",
+    instrument:"中提琴",
+    en:"Viola",
+    intro:"這裡是張雨涵的個人介紹，之後再補充。",
+    experience:"演出經歷暫定，之後再補充。"
+  },
+  {
+    name:"陳心騏",
+    instrument:"大提琴",
+    en:"Cello",
+    intro:"這裡是陳心騏的個人介紹，之後再補充。",
+    experience:"演出經歷暫定，之後再補充。"
+  },
 ];
 // * 為協演人員
 // 行政團隊：{sec:"職稱", names:["姓名",...]}
@@ -373,7 +442,36 @@ $("#notelist").innerHTML=NOTES.map(n=>`<article class="card">
 
 const list=(arr,id,msg)=>{$(id).innerHTML=arr.length?`<div class="roster">${arr.map(r=>`<div class="card"><h4>${esc(r.sec)}${r.en?`<span class="en">${esc(r.en)}</span>`:""}</h4><div class="names">${r.names.map(n=>`<span>${esc(n)}</span>`).join("")}</div></div>`).join("")}</div>`:`<div class="card empty"><b>${msg}</b>敬請期待</div>`};
 const nm=n=>{const[a,inst]=n.split("|");const g=a.endsWith("*");return `<span class="nm"><span class="${g?"g":""}">${esc(g?a.slice(0,-1):a)}</span>${inst?`<small class="en">${esc(inst)}</small>`:""}</span>`};
-$("#roster").innerHTML=`<p class="meta" style="text-align:center;margin:-14px 0 22px">標 <span style="color:var(--rust)">*</span> 者為協演人員</p><div class="roster">${ROSTER.map(r=>`<div class="card"><h4>${esc(r.sec)}<span class="en">${esc(r.en)}</span></h4><div class="names">${r.names.map(nm).join("")}</div></div>`).join("")}</div>`;
+let activeMusician = 0;
+
+function renderMusicians() {
+  $("#musician-tabs").innerHTML = MUSICIANS.map((m, i) =>
+    `<button class="musician-tab ${i === activeMusician ? "active" : ""}" data-index="${i}">
+      ${esc(m.name)}
+    </button>`
+  ).join("");
+
+  const m = MUSICIANS[activeMusician];
+
+  $("#musician-content").innerHTML = `
+    <article class="card person">
+      <h3>${esc(m.name)}</h3>
+      <p class="en">${esc(m.instrument)}</p>
+      <div class="rule"></div>
+      <p>個人介紹內容暫定，之後補充。</p>
+      <p>演出經歷暫定，之後補充。</p>
+    </article>
+  `;
+
+  document.querySelectorAll(".musician-tab").forEach(button => {
+    button.addEventListener("click", () => {
+      activeMusician = Number(button.dataset.index);
+      renderMusicians();
+    });
+  });
+}
+
+renderMusicians();
 $("#donate").innerHTML=`<div class="card don">
 <p>若您願意支持中原大學管樂社的持續發展，歡迎透過以下兩種方式捐款，共同協助社團茁壯成長：</p>
 <h4><i>1</i>透過學校捐款至管樂社</h4>
