@@ -399,7 +399,7 @@ const route=()=>{
  const id=PAGES.some(p=>p[0]===location.hash.slice(1))?location.hash.slice(1):"home";
  document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("on",s.id==="p-"+id));
  document.querySelectorAll("nav a").forEach(a=>a.dataset.id===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
- document.title=(id==="home"?"":PAGES.find(p=>p[0]===id)[1]+"｜")+"樂響．狂想";
+ document.title=(id==="home"?"":PAGES.find(p=>p[0]===id)[1]+"｜")+"四弦瘋";
  setMenu(false);window.scrollTo(0,0);
 };
 addEventListener("hashchange",route);route();
