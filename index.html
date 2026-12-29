@@ -186,7 +186,7 @@ footer img{width:120px;border-radius:50%;display:block;margin:0 auto 6px;mix-ble
  </section>
 
  <section class="page" id="p-performers">
-  <h2 class="ttl">演出人員</h2><p class="sub en">Performers</p>
+  <h2 class="ttl">演奏家介紹</h2><p class="sub en">Ｍusicians</p>
   <div class="orn"><svg class="star"><use href="#st"/></svg></div>
   <div id="roster"></div>
  </section>
@@ -284,8 +284,14 @@ footer img{width:120px;border-radius:50%;display:block;margin:0 auto 6px;mix-ble
 
 <script>
 {
-const PAGES=[["home","首頁"],["program","演出曲目"],["performers","演出人員"],["conductor","指揮介紹"],["soloist","獨奏家介紹"],["band","樂團介紹"],["notes","曲目介紹"],["staff","行政團隊"],["donate","捐款支持"]];
-
+const PAGES=[
+  ["home","HOME｜首頁"],
+  ["program","PROGRAM｜演出曲目"],
+  ["performers","MUSICIANS｜演奏家介紹"],
+  ["notes","NOTES｜曲目介紹"],
+  ["staff","STAFF｜行政團隊"],
+  ["donate","DONATE｜捐款支持"]
+];
 // 曲目：t=曲名, f=編制, c=作曲, zh=中文曲名
 const PROG=[
  {h:"上半場",e:"First Half"},
