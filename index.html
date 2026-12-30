@@ -449,11 +449,11 @@ const NOTES=[
   "解說內容日後添加"]},
  {t:"String Quartet “American”",c:"A. Dvořák",p:[
   "解說內容日後添加"]},
- {t:"Estaciones Porteñas（The Four Seasons of Buenos Aires)",c:"A. Piazzolla",p:[
+ {t:"Estaciones Porteñas（The Four Seasons of Buenos Aires)",c:"A. Piazzolla",f:"弦樂四重奏",p:[
   "解說內容日後添加"]},
- {t:"女人香",zh:"1",c:"李哲藝",p:[
+ {t:"女人香",zh:"1",c:"李哲藝",f:"弦樂四重奏",p:[
   "解說內容日後添加"]},
- {t:"天公落水",zh:"1",c:"李哲藝",p:[
+ {t:"天公落水",zh:"1",c:"李哲藝",f:"弦樂四重奏",p:[
   "解說內容日後添加"]},
  ];
 
@@ -470,6 +470,7 @@ $("#prog").innerHTML=PROG.map(p=>p.h?`<li class="hd"><b>${esc(p.h)}</b><span cla
 $("#notelist").innerHTML=NOTES.map(n=>`<article class="card">
   <h3 class="${/[\u4e00-\u9fff]/.test(n.t)?"":"en"}">${esc(n.t)}</h3>
   <p class="c en">${esc(n.c)}</p>
+  ${n.f?`<div class="meta">${esc(n.f)}</div>`:""}
   <div class="rule"></div>
   ${n.p.map(x=>`<p>${esc(x)}</p>`).join("")}
 </article>`).join("");
