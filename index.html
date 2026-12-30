@@ -491,19 +491,21 @@ function renderMusicians() {
 
   const m = MUSICIANS[activeMusician];
 
- $("#musician-content").innerHTML = `
+$("#musician-content").innerHTML = `
   <article class="card person">
     <div>
       <h3>${esc(m.name)}</h3>
+
       <p class="instrument-zh">${esc(m.instrument)}</p>
       <p class="instrument-en en">${esc(m.en)}</p>
+
       <div class="rule"></div>
 
       <h4>個人介紹</h4>
-      <p>${esc(m.intro)}</p>
+      <p class="bio-text">${esc(m.intro)}</p>
 
       <h4>歷年比賽與演出經歷</h4>
-      <p>${esc(m.experience)}</p>
+      <p class="bio-text">${esc(m.experience)}</p>
     </div>
   </article>
 `;
