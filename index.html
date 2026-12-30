@@ -230,7 +230,6 @@ ul.facts li{margin-bottom:6px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
 .org{text-align:center;padding:6px 0 18px;margin-bottom:18px;border-bottom:1px solid rgba(185,143,69,.45)}.org div+div{margin-top:14px}.org span{display:block;font-size:14px;color:var(--rust);letter-spacing:.3em}.org b{display:block;font-size:22px;color:var(--teal);letter-spacing:.12em;font-weight:600}
 .crew{list-style:none;margin:0;padding:0}.crew li{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid rgba(185,143,69,.35)}.crew li:last-child{border-bottom:0}.crew span{color:var(--rust);letter-spacing:.2em;flex:none}.crew b{color:var(--teal);font-size:19px;letter-spacing:.1em;text-align:right;font-weight:600}
-.don h4{margin:0 0 10px;font-size:22px;color:var(--teal)}.don h4 i{color:var(--rust);font-family:'Cormorant Garamond',serif;margin-right:8px}.don .pc b{color:var(--rust);margin-right:6px}.don h5{margin:14px 0 6px;color:var(--rust);font-size:15px;letter-spacing:.15em;border-top:1px solid rgba(185,143,69,.4);padding-top:14px}.don ol{margin:0;padding-left:1.4em}.don li{margin-bottom:6px;overflow-wrap:anywhere}.acct{margin-top:10px;padding:12px 14px;background:rgba(243,230,200,.6);border:1px solid rgba(185,143,69,.4);border-radius:10px}.acct div{display:flex;gap:10px;margin-bottom:4px}.acct span{color:var(--rust);flex:none;min-width:5.5em}
 .sp{text-align:center;padding:14px 8px;border:1px solid rgba(185,143,69,.45);border-radius:999px 999px 10px 10px;background:rgba(243,230,200,.5)}
 .sp span{display:block;font-size:14px;color:var(--rust);letter-spacing:.2em}
 .sp b{display:block;font-size:22px;color:var(--teal);letter-spacing:.15em}
@@ -364,11 +363,6 @@ footer img{width:120px;border-radius:50%;display:block;margin:0 auto 6px;mix-ble
   <div id="notelist"></div>
  </section>
 
- <section class="page" id="p-donate">
-  <h2 class="ttl">捐款支持</h2><p class="sub en">Donate / Support</p>
-  <div class="orn"><svg class="star"><use href="#st"/></svg></div>
-  <div id="donate"></div>
- </section>
  <section class="page" id="p-staff">
   <h2 class="ttl">行政團隊</h2><p class="sub en">Administration</p>
   <div class="orn"><svg class="star"><use href="#st"/></svg></div>
@@ -386,7 +380,6 @@ const PAGES=[
   ["performers","MUSICIANS｜演奏家介紹"],
   ["notes","NOTES｜曲目介紹"],
   ["staff","STAFF｜行政團隊"],
-  ["donate","DONATE｜捐款支持"]
 ];
 // 曲目：t=曲名, f=編制, c=作曲, zh=中文曲名
 const PROG=[
@@ -516,19 +509,7 @@ $("#musician-content").innerHTML = `
 }
 
 renderMusicians();
-$("#donate").innerHTML=`<div class="card don">
-<p>若您願意支持中原大學管樂社的持續發展，歡迎透過以下兩種方式捐款，共同協助社團茁壯成長：</p>
-<h4><i>1</i>透過學校捐款至管樂社</h4>
-<p class="pc"><b>優點</b>有中原大學開立之收據，捐款者可申報節稅。</p>
-<p class="pc"><b>缺點</b>捐款金額百分之十將作為學校保管金。</p>
-<h5>捐款方式</h5>
-<ol><li>至線上捐款連結登錄：<a href="https://itouch.cycu.edu.tw/active_project/cycu1500h_01/donate/">https://itouch.cycu.edu.tw/active_project/cycu1500h_01/donate/</a></li><li>指定捐款用途請輸入「社團發展基金」。</li><li>備註欄請填寫「指定給管樂社社團使用」。</li><li>填寫完成、匯款後，歡迎私訊在校幹部確認匯款資訊。</li></ol>
-<h4 style="margin-top:26px"><i>2</i>直接捐款給管樂社</h4>
-<p class="pc"><b>優點</b>不限捐款方式，現金、匯款皆可，不須支付百分之十保管金。</p>
-<p class="pc"><b>缺點</b>社團開立之收據無法作為申報節稅使用。</p>
-<h5>捐款方式</h5>
-<ol><li>現金可直接交予櫃台工作人員。</li><li>匯款：<div class="acct"><div><span>匯款銀行代號</span>700</div><div><span>帳　　　戶</span>02811230290812</div><div><span>匯款備註</span>姓名＋管樂社捐款</div></div></li></ol>
-</div>`;
+
 $("#staff").innerHTML=`<div class="card staff"><div class="org"><div><span>主辦單位</span><b>中原大學管樂社</b></div><div><span>指導單位</span><b>中原大學課指組</b></div></div><p class="meta" style="text-align:center;margin-bottom:18px">115 學年度幹部</p><div class="sgrid">${STAFF.map(([r,n])=>`<div class="sp"><span>${esc(r)}</span><b>${esc(n)}</b></div>`).join("")}</div></div>
 <div class="card"><h3>幕後工作人員</h3><p class="c en">Crew</p><div class="rule"></div><ul class="crew"><li><span>主持</span><b>李庭瑄</b></li><li><span>錄影／音</span><b>劉維林</b></li><li><span>攝影師</span><b>黃佑慈</b></li><li><span>前台</span><b>徐思瑀、黃于倢</b></li><li><span>搬運人員</span><b>盧天毅、蔡皓哲</b></li></ul></div>
 `;
