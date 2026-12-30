@@ -491,15 +491,22 @@ function renderMusicians() {
 
   const m = MUSICIANS[activeMusician];
 
-  $("#musician-content").innerHTML = `
-    <article class="card person">
+ $("#musician-content").innerHTML = `
+  <article class="card person">
+    <div>
       <h3>${esc(m.name)}</h3>
-      <p class="en">${esc(m.instrument)}</p>
+      <p class="instrument-zh">${esc(m.instrument)}</p>
+      <p class="instrument-en en">${esc(m.en)}</p>
       <div class="rule"></div>
-      <p>個人介紹內容暫定，之後補充。</p>
-      <p>演出經歷暫定，之後補充。</p>
-    </article>
-  `;
+
+      <h4>個人簡介</h4>
+      <p>${esc(m.intro)}</p>
+
+      <h4>演出經歷</h4>
+      <p>${esc(m.experience)}</p>
+    </div>
+  </article>
+`;
 
   document.querySelectorAll(".musician-tab").forEach(button => {
     button.addEventListener("click", () => {
