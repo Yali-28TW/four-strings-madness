@@ -435,7 +435,6 @@ const MUSICIANS=[
 ];
 // * 為協演人員
 // 行政團隊：{sec:"職稱", names:["姓名",...]}
-const STAFF=[["社長","黃紀嘉"],["副社長","歐緯彤"],["團長","王悅綾"],["副團長","陳昕平"],["總務","林映均"],["譜務","曾子宸"],["公關","戴榆"],["文宣","董伊庭"],["器材","葉柏亨"],["器材","施信成"]];
 
 const NOTES=[
  {t:"String Quartet in c minor, Op. 110 No. 8, Mov. II",c:"D. Shostakovich",p:[
@@ -510,8 +509,32 @@ $("#musician-content").innerHTML = `
 
 renderMusicians();
 
-$("#staff").innerHTML=`<div class="card staff"><div class="org"><div><span>主辦單位</span><b>中原大學管樂社</b></div><div><span>指導單位</span><b>中原大學課指組</b></div></div><p class="meta" style="text-align:center;margin-bottom:18px">115 學年度幹部</p><div class="sgrid">${STAFF.map(([r,n])=>`<div class="sp"><span>${esc(r)}</span><b>${esc(n)}</b></div>`).join("")}</div></div>
-<div class="card"><h3>幕後工作人員</h3><p class="c en">Crew</p><div class="rule"></div><ul class="crew"><li><span>主持</span><b>李庭瑄</b></li><li><span>錄影／音</span><b>劉維林</b></li><li><span>攝影師</span><b>黃佑慈</b></li><li><span>前台</span><b>徐思瑀、黃于倢</b></li><li><span>搬運人員</span><b>盧天毅、蔡皓哲</b></li></ul></div>
+$("#staff").innerHTML=`
+<div class="card staff">
+  <div class="org">
+    <div>
+      <span>主辦單位</span>
+      <b>中原大學管樂社</b>
+    </div>
+    <div>
+      <span>指導單位</span>
+      <b>中原大學課指組</b>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>幕後工作人員</h3>
+  <p class="c en">Crew</p>
+  <div class="rule"></div>
+  <ul class="crew">
+    <li><span>主持</span><b>李庭瑄</b></li>
+    <li><span>錄影／音</span><b>劉維林</b></li>
+    <li><span>攝影師</span><b>黃佑慈</b></li>
+    <li><span>前台</span><b>徐思瑀、黃于倢</b></li>
+    <li><span>搬運人員</span><b>盧天毅、蔡皓哲</b></li>
+  </ul>
+</div>
 `;
 
 const hd=$("#hd"),bg=$("#burger");
