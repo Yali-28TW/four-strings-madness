@@ -64,13 +64,36 @@ section.page.on{display:block}
 .star{width:18px;height:18px;flex:none;fill:var(--gold)}
 /* 首頁 */
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.hero h1{margin:0;font-size:clamp(40px,6.4vw,76px);font-weight:900;color:#49321f;line-height:1.05;letter-spacing:.04em;white-space:nowrap}
-.hero h1 small{color:var(--gold);font-weight:600}
+.hero h1{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  line-height:1.35;
+  white-space:normal;
+}
+
+.hero .main-title{
+  font-size:clamp(38px,6vw,68px);
+  color:#49321f;
+  font-weight:900;
+  letter-spacing:.08em;
+}
+
+.hero .sub-title{
+  font-size:clamp(25px,4vw,42px);
+  color:#805b3d;
+  font-weight:800;
+  letter-spacing:.08em;
+  margin-top:5px;
+}
+
 .hero .tagline{
-  margin:10px 0 0;
+  margin:18px 0 0;
   width:100%;
   text-align:center;
-  font-size:clamp(17px,2.2vw,23px);
+  font-size:clamp(16px,2.2vw,22px);
   font-weight:700;
   letter-spacing:.12em;
   line-height:1.6;
@@ -215,8 +238,12 @@ footer img{width:120px;border-radius:50%;display:block;margin:0 auto 6px;mix-ble
  <section class="page" id="p-home">
   <div class="hero">
    <div>
-    <h1><small>《</small>四弦瘋 — 弦遊客庄<small>》</small></h1>
-    <p class="tagline">弦樂四重奏之夜</p>
+    <h1>
+  <span class="main-title">《四弦瘋》</span>
+  <span class="sub-title">－弦遊客庄－</span>
+</h1>
+
+<p class="tagline">弦樂四重奏之夜</p>
     <ul class="when">
      <li><span class="en">2027.07.04</span><span class="en">Sunday</span></li>
      <li><span class="en">18:30</span>開放入場</li>
