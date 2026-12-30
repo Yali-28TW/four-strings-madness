@@ -468,9 +468,11 @@ $("#prog").innerHTML=PROG.map(p=>p.h?`<li class="hd"><b>${esc(p.h)}</b><span cla
  ${p.c?`<div class="c ${/[\u4e00-\u9fff]/.test(p.c)?"zh":"en"}">${esc(p.c)}</div>`:""}${p.s?`<div class="s ${/[\u4e00-\u9fff]/.test(p.s)?"":"en"}">${esc(p.s)}</div>`:""}</div></li>`).join("");
 
 $("#notelist").innerHTML=NOTES.map(n=>`<article class="card">
- <h3 class="${/[\u4e00-\u9fff]/.test(n.t)?"":"en"}">${esc(n.t)}</h3>${n.zh?`<div class="meta">${esc(n.zh)}</div>`:""}
- <p class="c en">${esc(n.c)}</p><div class="meta">${esc(n.f)}</div><div class="rule"></div>
- ${n.p.map(x=>`<p>${esc(x)}</p>`).join("")}</article>`).join("");
+  <h3 class="${/[\u4e00-\u9fff]/.test(n.t)?"":"en"}">${esc(n.t)}</h3>
+  <p class="c en">${esc(n.c)}</p>
+  <div class="rule"></div>
+  ${n.p.map(x=>`<p>${esc(x)}</p>`).join("")}
+</article>`).join("");
 
 const list=(arr,id,msg)=>{$(id).innerHTML=arr.length?`<div class="roster">${arr.map(r=>`<div class="card"><h4>${esc(r.sec)}${r.en?`<span class="en">${esc(r.en)}</span>`:""}</h4><div class="names">${r.names.map(n=>`<span>${esc(n)}</span>`).join("")}</div></div>`).join("")}</div>`:`<div class="card empty"><b>${msg}</b>敬請期待</div>`};
 const nm=n=>{const[a,inst]=n.split("|");const g=a.endsWith("*");return `<span class="nm"><span class="${g?"g":""}">${esc(g?a.slice(0,-1):a)}</span>${inst?`<small class="en">${esc(inst)}</small>`:""}</span>`};
