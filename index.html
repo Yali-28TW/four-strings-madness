@@ -207,6 +207,64 @@ ul.facts li{margin-bottom:6px}
 .musician-content .card{
   margin:0;
 }
+/* 演奏家照片與基本資料 */
+.musician-content .person{
+  display:block;
+}
+
+.musician-profile-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.musician-basic{
+  flex:1;
+  min-width:0;
+}
+
+.musician-photo,
+.musician-photo-placeholder{
+  width:34%;
+  max-width:180px;
+  flex:none;
+  aspect-ratio:3 / 4;
+  margin:0;
+  border:1.5px solid var(--gold);
+  border-radius:10px;
+  padding:5px;
+  background:var(--paper2);
+}
+
+.musician-photo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:6px;
+}
+
+.musician-photo-placeholder{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--goldt);
+  font-size:14px;
+}
+
+.musician-profile-top h3{
+  margin-bottom:16px;
+}
+
+.musician-profile-top .instrument-zh{
+  font-size:20px;
+}
+
+.musician-profile-top .instrument-en{
+  font-size:18px;
+  color:var(--muted);
+}
 
 .musician-content h3{
   color:var(--teal);
@@ -393,6 +451,7 @@ const MUSICIANS=[
     name:"蔡若妍",
     instrument:"小提琴",
     en:"Violin",
+    photo:"",
     intro:`這裡是蔡若妍的個人介紹，之後再補充。`,
     experience:`演出經歷暫定，之後再補充。`
   },
@@ -400,6 +459,7 @@ const MUSICIANS=[
     name:"段品岑",
     instrument:"小提琴",
     en:"Violin",
+    photo:"",
     intro:`這裡是段品岑的個人介紹，之後再補充。`,
     experience:`演出經歷暫定，之後再補充。`
   },
@@ -407,6 +467,7 @@ const MUSICIANS=[
     name:"張雨涵",
     instrument:"中提琴",
     en:"Viola",
+    photo:"Yali-Photo.jpg",
     intro:`張雨涵（JHANG,YU-HAN）出生於桃園市，現就讀國立中央大學附屬中壢高級中學。四歲學習鋼琴，國小三年級開始接觸中提琴，並在國中二年級時由鋼琴主修轉為中提琴主修。
 目前主修中提琴，現師事蔡弦修老師。副修鋼琴，現師事劉娟媛老師，曾師事鞠虹麗老師。
 
@@ -424,6 +485,7 @@ const MUSICIANS=[
     name:"陳心騏",
     instrument:"大提琴",
     en:"Cello",
+    photo:"",
     intro:`這裡是陳心騏的個人介紹，之後再補充。`,
     experience:`演出經歷暫定，之後再補充。`
   },
@@ -477,20 +539,30 @@ function renderMusicians() {
 
 $("#musician-content").innerHTML = `
   <article class="card person">
-    <div>
-      <h3>${esc(m.name)}</h3>
 
-      <p class="instrument-zh">${esc(m.instrument)}</p>
-      <p class="instrument-en en">${esc(m.en)}</p>
+    <div class="musician-profile-top">
+      <div class="musician-basic">
+        <h3>${esc(m.name)}</h3>
+        <p class="instrument-zh">${esc(m.instrument)}</p>
+        <p class="instrument-en en">${esc(m.en)}</p>
+      </div>
 
-      <div class="rule"></div>
-
-      <h4>個人介紹</h4>
-      <p class="bio-text">${esc(m.intro)}</p>
-
-      <h4>歷年比賽與演出經歷</h4>
-      <p class="bio-text">${esc(m.experience)}</p>
+      ${m.photo
+        ? `<figure class="musician-photo">
+             <img src="${esc(m.photo)}" alt="${esc(m.name)}的個人照片">
+           </figure>`
+        : `<div class="musician-photo-placeholder">照片待補</div>`
+      }
     </div>
+
+    <div class="rule"></div>
+
+    <h4>個人介紹</h4>
+    <p class="bio-text">${esc(m.intro)}</p>
+
+    <h4>歷年比賽與演出經歷</h4>
+    <p class="bio-text">${esc(m.experience)}</p>
+
   </article>
 `;
 
