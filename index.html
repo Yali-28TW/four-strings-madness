@@ -43,7 +43,7 @@ LAYOUT: 頂部導覽（手機漢堡），單欄內容，最寬 1040px
 html{scroll-padding-top:72px}
 body{
   margin:0;
-  background-color:#eee4d1;
+  background-color:var(--paper);
 
   background-image:
     radial-gradient(
@@ -52,6 +52,10 @@ body{
     );
 
   background-size:5px 5px;
+  color:var(--ink);
+  font:17px/1.75 "Noto Serif TC",serif;
+  overflow-x:clip;
+  min-height:100vh;
 }
 .en{font-family:"Cormorant Garamond",serif;font-style:italic}
 a{color:inherit}
