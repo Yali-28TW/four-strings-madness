@@ -41,7 +41,18 @@ LAYOUT: 頂部導覽（手機漢堡），單欄內容，最寬 1040px
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 "Noto Serif TC",serif;overflow-x:clip;min-height:100vh}
+body{
+  margin:0;
+  background-color:#eee4d1;
+
+  background-image:
+    radial-gradient(
+      rgba(90,65,42,0.035) 0.7px,
+      transparent 0.7px
+    );
+
+  background-size:5px 5px;
+}
 .en{font-family:"Cormorant Garamond",serif;font-style:italic}
 a{color:inherit}
 /* 背景圓弧 */
