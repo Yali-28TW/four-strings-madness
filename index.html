@@ -100,92 +100,6 @@ section.page.on{display:block}
 .orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .star{width:18px;height:18px;flex:none;fill:var(--gold)}
 /* 首頁 */
-
-/* 首頁四角撕紙裝飾 */
-
-#p-home{
-  position:relative;
-  isolation:isolate;
-  min-height:620px;
-}
-
-.home-paper-decor{
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:0;
-}
-
-.home-paper-decor .torn{
-  position:absolute;
-  display:block;
-  height:auto;
-  object-fit:contain;
-  opacity:0.92;
-}
-
-/* 左上：撕紙-1 */
-.torn-top-left{
-  width:clamp(90px,17vw,180px);
-  top:0;
-  left:0;
-  transform:rotate(-4deg);
-}
-
-/* 右上：撕紙-2 */
-.torn-top-right{
-  width:clamp(110px,21vw,220px);
-  top:0;
-  right:0;
-  transform:rotate(4deg);
-}
-
-/* 左下：撕紙-3 */
-.torn-bottom-left{
-  width:clamp(110px,21vw,220px);
-  bottom:0;
-  left:0;
-  transform:rotate(-5deg);
-}
-
-/* 右下：撕紙-4 */
-.torn-bottom-right{
-  width:clamp(110px,20vw,210px);
-  bottom:0;
-  right:0;
-  transform:rotate(5deg);
-}
-
-/* 讓首頁原本的文字位於裝飾上方 */
-#p-home .hero{
-  position:relative;
-  z-index:1;
-}
-
-/* 手機版 */
-@media(max-width:600px){
-  #p-home{
-    min-height:620px;
-  }
-
-  .torn-top-left{
-    width:23vw;
-  }
-
-  .torn-top-right{
-    width:25vw;
-  }
-
-  .torn-bottom-left{
-    width:25vw;
-  }
-
-  .torn-bottom-right{
-    width:23vw;
-  }
-}
-
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 .hero h1{
   margin:0;
@@ -460,21 +374,6 @@ footer{
 
 <main>
  <section class="page" id="p-home">
-
-  <!-- 首頁四角撕紙裝飾 -->
-  <div class="home-paper-decor" aria-hidden="true">
-    <img class="torn torn-top-left"
-         src="撕紙-1.png">
-
-    <img class="torn torn-top-right"
-         src="撕紙-2.png">
-
-    <img class="torn torn-bottom-left"
-         src="撕紙-3.png">
-
-    <img class="torn torn-bottom-right"
-         src="撕紙-4.png">
-  </div>
   <div class="hero">
   <div class="hero">
    <div>
