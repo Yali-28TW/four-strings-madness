@@ -15,7 +15,29 @@ PICTURE: 拱門相框中的指揮與獨奏者，四周是藍綠與紅褐的圓�
 COLOUR and TYPE: 米色紙張、深藍綠、紅褐、金；Noto Serif TC + Cormorant Garamond 斜體
 LAYOUT: 頂部導覽（手機漢堡），單欄內容，最寬 1040px
 */
-:root{color-scheme:light;--paper:#f1e7d3;--paper2:#e8dcc2;--teal:#1f4a52;--teal2:#4f7b80;--rust:#b4532f;--gold:#b98f45;--gold2:#d8b46a;--goldt:#8f6a28;--ink:#1d3a40;--muted:#4f6467}
+:root{
+  color-scheme:light;
+
+  /* 紙張 */
+  --paper:#eee4d1;
+  --paper2:#d9c9ae;
+
+  /* 咖啡色系 */
+  --teal:#49382a;
+  --teal2:#806044;
+
+  /* 輔助磚紅 */
+  --rust:#9b5945;
+
+  /* 復古紙張與裝飾 */
+  --gold:#aa8964;
+  --gold2:#c5a77e;
+  --goldt:#76583d;
+
+  /* 文字 */
+  --ink:#382b22;
+  --muted:#766657;
+}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -570,7 +592,7 @@ $("#staff").innerHTML=`
   <div class="org">
     <div>
       <span>主辦單位</span>
-      <b>ＸＸＸＸＸＸＸＸ</b>
+      <b>社團法人藝享愛樂音樂教育推廣協會</b>
     </div>
     <div>
       <span>指導單位</span>
