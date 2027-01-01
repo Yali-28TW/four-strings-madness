@@ -298,7 +298,29 @@ ul.facts li{margin-bottom:6px}
 .sp{text-align:center;padding:14px 8px;border:1px solid rgba(185,143,69,.45);border-radius:999px 999px 10px 10px;background:rgba(243,230,200,.5)}
 .sp span{display:block;font-size:14px;color:var(--rust);letter-spacing:.2em}
 .sp b{display:block;font-size:22px;color:var(--teal);letter-spacing:.15em}
-footer{text-align:center;padding:30px 16px 46px;color:var(--muted);font-size:14px}
+footer{
+  text-align:center;
+  padding:30px 16px 46px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.footer-logo{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0 auto 20px;
+  min-height:60px;
+}
+
+.footer-logo img{
+  display:block;
+  width:180px;
+  max-width:70%;
+  max-height:90px;
+  height:auto;
+  object-fit:contain;
+}
 </style>
 </head>
 <body>
@@ -360,7 +382,13 @@ footer{text-align:center;padding:30px 16px 46px;color:var(--muted);font-size:14p
  </section>
 </main>
 
-<footer>四弦瘋  ·  2027.07.04   桃園北區客家會館音樂廳</footer>
+<footer>
+  <div class="footer-logo">
+    <img src="organizer-logo.png" alt="主辦單位 Logo">
+  </div>
+
+  <p>四弦瘋 · 2027.07.04 桃園北區客家會館音樂廳</p>
+</footer>
 
 <script>
 {
